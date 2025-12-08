@@ -29,6 +29,9 @@ spring:
     always-use-message-format: true
     use-code-as-default-message: false
 
+  hateoas:
+    use-hal-as-default-json-media-type: true
+
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     consumer:
@@ -40,6 +43,53 @@ spring:
         spring.json.trusted.packages: "com.notificationservice.domain.model,com.userservice.domain.model"
         spring.json.use.type.headers: false
         spring.json.value.default.type: "com.notificationservice.domain.model.UserEvent"
+
+springdoc:
+  api-docs:
+    path: /api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operations-sorter: alpha
+    tags-sorter: alpha
+    try-it-out-enabled: true
+    filter: true
+    default-models-expand-depth: 2
+    default-model-expand-depth: 2
+    doc-expansion: none
+    display-request-duration: true
+    syntax-highlight:
+      theme: monokai
+    show-extensions: true
+    disable-swagger-default-url: true
+    display-operation-id: true
+
+  # Группировка по тегам
+  group-configs:
+    - group: 'email-api'
+      display-name: 'Email Notification API'
+      paths-to-match: '/api/email/**'
+      packages-to-scan: 'com.notificationservice.infrastructure.web'
+
+  # Настройка модели
+  model-and-view-allowed: true
+  writer-with-default-pretty-printer: true
+
+  # Настройки для HATEOAS
+  hal:
+    enabled: true
+
+  # Язык документации
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+  languages:
+    - ru
+    - en
+
+  # Cache
+  cache:
+    disabled: true
 
 app:
   email:
