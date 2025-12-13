@@ -3,6 +3,7 @@ package com.userservice.presentation.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.userservice.application.dto.*;
 import com.userservice.application.service.UserService;
+import com.userservice.presentation.exception.GlobalExceptionHandler;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

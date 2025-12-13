@@ -5,6 +5,8 @@ import com.notificationservice.application.dto.EmailRequest;
 import com.notificationservice.application.service.EmailService;
 import com.notificationservice.application.service.MessageService;
 import com.notificationservice.domain.model.UserEvent;
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.retry.annotation.Retry;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -62,9 +64,15 @@ public class EmailController {
             @ApiResponse(
                     responseCode = "500",
                     description = "Внутренняя ошибка сервера"
+            ),
+            @ApiResponse(
+                    responseCode = "503",
+                    description = "Сервис временно недоступен"
             )
     })
     @PostMapping("/user-event")
+    @CircuitBreaker(name = "emailService", fallbackMethod = "handleUserEventFallback")
+    @Retry(name = "emailService", fallbackMethod = "handleUserEventFallback")
     public ResponseEntity<ApiResponseDto<String>> handleUserEvent(
             @Parameter(
                     description = "Событие пользователя",
