@@ -8,6 +8,9 @@ import com.userservice.presentation.dto.RestApiResponse;
 import com.userservice.presentation.dto.UserResponseDto;
 import com.userservice.presentation.exception.UserNotFoundException;
 import com.userservice.presentation.mapper.PresentationUserMapper;
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.retry.annotation.Retry;
+import io.github.resilience4j.timelimiter.annotation.TimeLimiter;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -17,6 +20,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.IanaLinkRelations;
 import org.springframework.http.HttpStatus;
@@ -25,11 +29,13 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/v1/users")
 @RequiredArgsConstructor
@@ -59,6 +65,7 @@ public class UserController {
             )
     })
     @PostMapping
+    @CircuitBreaker(name = "userService", fallbackMethod = "createUserFallback")
     public ResponseEntity<RestApiResponse<UserResponseDto>> createUser(
             @Parameter(description = "Данные для создания пользователя", required = true)
             @Valid @RequestBody CreateUserRequest request) {
@@ -73,6 +80,8 @@ public class UserController {
         userDto.add(linkTo(methodOn(UserController.class).getUserByEmail(userDto.getEmail())).withRel("by-email"));
         userDto.add(linkTo(methodOn(UserController.class).getAllUsers(0, 10, "createdAt", "desc"))
                 .withRel("all-users"));
+        userDto.add(linkTo(methodOn(UserController.class).searchUsers(null, null, null, 0, 10))
+                .withRel("search"));
 
         RestApiResponse<UserResponseDto> response = RestApiResponse.success(
                 userDto,
@@ -128,6 +137,8 @@ public class UserController {
                     user.add(linkTo(methodOn(UserController.class).updateUser(user.getId(), new UpdateUserRequest()))
                             .withRel("update"));
                     user.add(linkTo(methodOn(UserController.class).deleteUser(user.getId())).withRel("delete"));
+                    user.add(linkTo(methodOn(UserController.class).searchUsers(null, null, null, 0, 10))
+                            .withRel("search"));
                     return user;
                 })
                 .collect(Collectors.toList());
@@ -151,6 +162,8 @@ public class UserController {
 
         collectionModel.add(linkTo(methodOn(UserController.class).createUser(new CreateUserRequest()))
                 .withRel("create"));
+        collectionModel.add(linkTo(methodOn(UserController.class).searchUsers(null, null, null, 0, 10))
+                .withRel("search"));
 
         RestApiResponse<CollectionModel<UserResponseDto>> response = RestApiResponse.success(collectionModel);
 
@@ -183,33 +196,38 @@ public class UserController {
             )
     })
     @GetMapping("/{id}")
-    public ResponseEntity<RestApiResponse<UserResponseDto>> getUserById(
+    @CircuitBreaker(name = "userService", fallbackMethod = "getUserFallback")
+    @Retry(name = "userService", fallbackMethod = "getUserFallback")
+    @TimeLimiter(name = "userService")
+    public CompletableFuture<ResponseEntity<RestApiResponse<UserResponseDto>>> getUserById(
             @Parameter(description = "ID пользователя", required = true, example = "1")
             @PathVariable("id") Long id) {
 
-        Optional<UserResponse> userOpt = userService.getUserById(id);
+        return CompletableFuture.supplyAsync(() -> {
+            log.info("Getting user with id: {}", id);
 
-        if (userOpt.isEmpty()) {
-            throw new UserNotFoundException("Пользователь не найден с id: " + id);
-        }
+            UserResponse user = userService.getUserById(id)
+                    .orElseThrow(() -> new UserNotFoundException("Пользователь не найден с id: " + id));
 
-        UserResponseDto userDto = userMapper.toDto(userOpt.get());
+            UserResponseDto userDto = userMapper.toDto(user);
 
-        userDto.add(linkTo(methodOn(UserController.class).getUserById(id)).withSelfRel());
-        userDto.add(linkTo(methodOn(UserController.class).updateUser(id, new UpdateUserRequest()))
-                .withRel("update"));
-        userDto.add(linkTo(methodOn(UserController.class).deleteUser(id)).withRel("delete"));
-        userDto.add(linkTo(methodOn(UserController.class).getUserByEmail(userDto.getEmail())).withRel("by-email"));
-        userDto.add(linkTo(methodOn(UserController.class).getAllUsers(0, 10, "createdAt", "desc"))
-                .withRel("all-users"));
+            userDto.add(linkTo(methodOn(UserController.class).getUserById(id)).withSelfRel());
+            userDto.add(linkTo(methodOn(UserController.class).updateUser(id, new UpdateUserRequest()))
+                    .withRel("update"));
+            userDto.add(linkTo(methodOn(UserController.class).deleteUser(id)).withRel("delete"));
+            userDto.add(linkTo(methodOn(UserController.class).getUserByEmail(userDto.getEmail())).withRel("by-email"));
+            userDto.add(linkTo(methodOn(UserController.class).getAllUsers(0, 10, "createdAt", "desc"))
+                    .withRel("all-users"));
+            userDto.add(linkTo(methodOn(UserController.class).searchUsers(null, null, null, 0, 10))
+                    .withRel("search"));
 
-        RestApiResponse<UserResponseDto> response = RestApiResponse.success(userDto);
+            RestApiResponse<UserResponseDto> response = RestApiResponse.success(userDto);
+            response.add(linkTo(methodOn(UserController.class).getUserById(id)).withSelfRel());
+            response.add(linkTo(methodOn(UserController.class).getAllUsers(0, 10, "createdAt", "desc"))
+                    .withRel(IanaLinkRelations.COLLECTION));
 
-        response.add(linkTo(methodOn(UserController.class).getUserById(id)).withSelfRel());
-        response.add(linkTo(methodOn(UserController.class).getAllUsers(0, 10, "createdAt", "desc"))
-                .withRel(IanaLinkRelations.COLLECTION));
-
-        return ResponseEntity.ok(response);
+            return ResponseEntity.ok(response);
+        });
     }
 
     @Operation(
@@ -228,33 +246,40 @@ public class UserController {
             )
     })
     @GetMapping("/email/{email}")
-    public ResponseEntity<RestApiResponse<UserResponseDto>> getUserByEmail(
+    @CircuitBreaker(name = "userService", fallbackMethod = "getUserByEmailFallback")
+    public CompletableFuture<ResponseEntity<RestApiResponse<UserResponseDto>>> getUserByEmail(
             @Parameter(description = "Email пользователя", required = true, example = "user@example.com")
             @PathVariable("email") String email) {
 
-        Optional<UserResponse> userOpt = userService.getUserByEmail(email);
+        return CompletableFuture.supplyAsync(() -> {
+            log.info("Getting user by email: {}", email);
 
-        if (userOpt.isEmpty()) {
-            throw new UserNotFoundException("Пользователь не найден с email: " + email);
-        }
+            Optional<UserResponse> userOpt = userService.getUserByEmail(email);
 
-        UserResponseDto userDto = userMapper.toDto(userOpt.get());
+            if (userOpt.isEmpty()) {
+                throw new UserNotFoundException("Пользователь не найден с email: " + email);
+            }
 
-        userDto.add(linkTo(methodOn(UserController.class).getUserByEmail(email)).withSelfRel());
-        userDto.add(linkTo(methodOn(UserController.class).getUserById(userDto.getId())).withRel("by-id"));
-        userDto.add(linkTo(methodOn(UserController.class).updateUser(userDto.getId(), new UpdateUserRequest()))
-                .withRel("update"));
-        userDto.add(linkTo(methodOn(UserController.class).deleteUser(userDto.getId())).withRel("delete"));
-        userDto.add(linkTo(methodOn(UserController.class).getAllUsers(0, 10, "createdAt", "desc"))
-                .withRel("all-users"));
+            UserResponseDto userDto = userMapper.toDto(userOpt.get());
 
-        RestApiResponse<UserResponseDto> response = RestApiResponse.success(userDto);
+            userDto.add(linkTo(methodOn(UserController.class).getUserByEmail(email)).withSelfRel());
+            userDto.add(linkTo(methodOn(UserController.class).getUserById(userDto.getId())).withRel("by-id"));
+            userDto.add(linkTo(methodOn(UserController.class).updateUser(userDto.getId(), new UpdateUserRequest()))
+                    .withRel("update"));
+            userDto.add(linkTo(methodOn(UserController.class).deleteUser(userDto.getId())).withRel("delete"));
+            userDto.add(linkTo(methodOn(UserController.class).getAllUsers(0, 10, "createdAt", "desc"))
+                    .withRel("all-users"));
+            userDto.add(linkTo(methodOn(UserController.class).searchUsers(null, null, null, 0, 10))
+                    .withRel("search"));
 
-        response.add(linkTo(methodOn(UserController.class).getUserByEmail(email)).withSelfRel());
-        response.add(linkTo(methodOn(UserController.class).getAllUsers(0, 10, "createdAt", "desc"))
-                .withRel(IanaLinkRelations.COLLECTION));
+            RestApiResponse<UserResponseDto> response = RestApiResponse.success(userDto);
 
-        return ResponseEntity.ok(response);
+            response.add(linkTo(methodOn(UserController.class).getUserByEmail(email)).withSelfRel());
+            response.add(linkTo(methodOn(UserController.class).getAllUsers(0, 10, "createdAt", "desc"))
+                    .withRel(IanaLinkRelations.COLLECTION));
+
+            return ResponseEntity.ok(response);
+        });
     }
 
     @Operation(
@@ -277,6 +302,7 @@ public class UserController {
             )
     })
     @PutMapping("/{id}")
+    @CircuitBreaker(name = "userService", fallbackMethod = "updateUserFallback")
     public ResponseEntity<RestApiResponse<UserResponseDto>> updateUser(
             @Parameter(description = "ID пользователя", required = true, example = "1")
             @PathVariable("id") Long id,
@@ -297,6 +323,8 @@ public class UserController {
         userDto.add(linkTo(methodOn(UserController.class).getUserByEmail(userDto.getEmail())).withRel("by-email"));
         userDto.add(linkTo(methodOn(UserController.class).getAllUsers(0, 10, "createdAt", "desc"))
                 .withRel("all-users"));
+        userDto.add(linkTo(methodOn(UserController.class).searchUsers(null, null, null, 0, 10))
+                .withRel("search"));
 
         RestApiResponse<UserResponseDto> response = RestApiResponse.success(
                 userDto,
@@ -324,6 +352,7 @@ public class UserController {
             )
     })
     @DeleteMapping("/{id}")
+    @CircuitBreaker(name = "userService", fallbackMethod = "deleteUserFallback")
     public ResponseEntity<RestApiResponse<Void>> deleteUser(
             @Parameter(description = "ID пользователя", required = true, example = "1")
             @PathVariable("id") Long id) {
@@ -343,6 +372,8 @@ public class UserController {
                 .withRel("all-users"));
         response.add(linkTo(methodOn(UserController.class).createUser(new CreateUserRequest()))
                 .withRel("create-user"));
+        response.add(linkTo(methodOn(UserController.class).searchUsers(null, null, null, 0, 10))
+                .withRel("search"));
 
         return ResponseEntity
                 .status(HttpStatus.NO_CONTENT)
@@ -406,6 +437,9 @@ public class UserController {
         List<UserResponseDto> usersWithLinks = paginatedUsers.stream()
                 .map(user -> {
                     user.add(linkTo(methodOn(UserController.class).getUserById(user.getId())).withSelfRel());
+                    user.add(linkTo(methodOn(UserController.class).getUserByEmail(user.getEmail())).withRel("by-email"));
+                    user.add(linkTo(methodOn(UserController.class).getAllUsers(0, 10, "createdAt", "desc"))
+                            .withRel("all-users"));
                     return user;
                 })
                 .collect(Collectors.toList());
@@ -427,6 +461,11 @@ public class UserController {
                     .withRel(IanaLinkRelations.NEXT));
         }
 
+        collectionModel.add(linkTo(methodOn(UserController.class).getAllUsers(0, 10, "createdAt", "desc"))
+                .withRel("all-users"));
+        collectionModel.add(linkTo(methodOn(UserController.class).createUser(new CreateUserRequest()))
+                .withRel("create"));
+
         RestApiResponse<CollectionModel<UserResponseDto>> response = RestApiResponse.success(collectionModel);
 
         response.setMetadata(
@@ -440,5 +479,95 @@ public class UserController {
                 .searchUsers(query, status, language, page, size)).withSelfRel());
 
         return ResponseEntity.ok(response);
+    }
+
+    public CompletableFuture<ResponseEntity<RestApiResponse<UserResponseDto>>> getUserFallback(Long id, Throwable t) {
+        log.error("Fallback triggered for getUserById({}), error: {}", id, t.getMessage());
+
+        UserResponseDto fallbackUser = UserResponseDto.builder()
+                .id(id)
+                .email("service@unavailable.com")
+                .username("Service Unavailable")
+                .status("FALLBACK")
+                .build();
+
+        RestApiResponse<UserResponseDto> response = RestApiResponse.error(
+                "Сервис временно недоступен. Попробуйте позже."
+        );
+        response.setData(fallbackUser);
+
+        return CompletableFuture.completedFuture(
+                ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(response)
+        );
+    }
+
+    public ResponseEntity<RestApiResponse<UserResponseDto>> createUserFallback(
+            CreateUserRequest request, Throwable t) {
+
+        log.error("Fallback triggered for createUser, error: {}", t.getMessage());
+
+        UserResponseDto fallbackUser = UserResponseDto.builder()
+                .email(request.getEmail())
+                .username("Service Unavailable")
+                .status("FALLBACK")
+                .build();
+
+        RestApiResponse<UserResponseDto> response = RestApiResponse.error(
+                "Сервис временно недоступен. Попробуйте позже."
+        );
+        response.setData(fallbackUser);
+
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(response);
+    }
+
+    public CompletableFuture<ResponseEntity<RestApiResponse<UserResponseDto>>> getUserByEmailFallback(
+            String email, Throwable t) {
+
+        log.error("Fallback triggered for getUserByEmail({}), error: {}", email, t.getMessage());
+
+        UserResponseDto fallbackUser = UserResponseDto.builder()
+                .email(email)
+                .username("Service Unavailable")
+                .status("FALLBACK")
+                .build();
+
+        RestApiResponse<UserResponseDto> response = RestApiResponse.error(
+                "Сервис временно недоступен. Попробуйте позже."
+        );
+        response.setData(fallbackUser);
+
+        return CompletableFuture.completedFuture(
+                ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(response)
+        );
+    }
+
+    public ResponseEntity<RestApiResponse<UserResponseDto>> updateUserFallback(
+            Long id, UpdateUserRequest request, Throwable t) {
+
+        log.error("Fallback triggered for updateUser({}), error: {}", id, t.getMessage());
+
+        UserResponseDto fallbackUser = UserResponseDto.builder()
+                .id(id)
+                .email(request.getEmail())
+                .username("Service Unavailable")
+                .status("FALLBACK")
+                .build();
+
+        RestApiResponse<UserResponseDto> response = RestApiResponse.error(
+                "Сервис временно недоступен. Попробуйте позже."
+        );
+        response.setData(fallbackUser);
+
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(response);
+    }
+
+    public ResponseEntity<RestApiResponse<Void>> deleteUserFallback(Long id, Throwable t) {
+        log.error("Fallback triggered for deleteUser({}), error: {}", id, t.getMessage());
+
+        RestApiResponse<Void> response = RestApiResponse.error(
+                "Сервис временно недоступен. Не удалось удалить пользователя."
+        );
+
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(response);
     }
 }

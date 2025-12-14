@@ -1,0 +1,156 @@
+2025-11-07 17:00:39.510 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Проверка существования пользователя с email: sdfs@sg.sgd
+2025-11-07 17:00:39.511 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Поиск пользователя по email: sdfs@sg.sgd
+2025-11-07 17:00:39.513 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Начало создания SessionFactory...
+2025-11-07 17:00:39.513 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Создание StandardServiceRegistry...
+2025-11-07 17:00:39.677 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Создание MetadataSources...
+2025-11-07 17:00:40.032 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Построение SessionFactory...
+2025-11-07 17:00:40.479 [main] INFO  com.userservice.infrastructure.config.HibernateConfig - Hibernate SessionFactory создана успешно
+2025-11-07 17:00:40.479 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory создана: org.hibernate.internal.SessionFactoryImpl@c212536
+2025-11-07 17:00:40.491 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Статистика Hibernate: Statistics[start time=2025-11-07T14:00:40.481628186Z,sessions opened=0,sessions closed=0,transactions=0,successful transactions=0,optimistic lock failures=0,flushes=0,connections obtained=0,statements prepared=0,statements closed=0,second level cache puts=0,second level cache hits=0,second level cache misses=0,entities loaded=0,entities updated=0,entities inserted=0,entities deleted=0,entities fetched=0,collections loaded=0,collections updated=0,collections removed=0,collections recreated=0,collections fetched=0,naturalId queries executed to database=0,naturalId cache puts=0,naturalId cache hits=0,naturalId cache misses=0,naturalId max query time=0,queries executed to database=0,query cache puts=0,query cache hits=0,query cache misses=0,update timestamps cache puts=0,update timestamps cache hits=0,update timestamps cache misses=0,max query time=0,query plan cache hits=0,query plan cache misses=0]
+2025-11-07 17:00:40.674 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Пользователь не найден по email: sdfs@sg.sgd
+2025-11-07 17:00:40.675 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Пользователь с email sdfs@sg.sgd не существует
+2025-11-07 17:00:40.675 [main] INFO  com.userservice.infrastructure.persistence.UserRepositoryImpl - Сохранение пользователя: sdfs@sg.sgd
+2025-11-07 17:00:40.676 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-07 17:00:40.703 [main] INFO  com.userservice.infrastructure.persistence.UserRepositoryImpl - Пользователь успешно сохранен: sdfs@sg.sgd (ID: 86)
+2025-11-07 17:01:41.731 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Поиск пользователя по ID: 86
+2025-11-07 17:01:41.731 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-07 17:01:41.742 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Пользователь найден по ID 86: sdfs@sg.sgd
+2025-11-07 17:01:52.311 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Получение всех пользователей
+2025-11-07 17:01:52.311 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-07 17:01:52.315 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Найдено 2 пользователей
+2025-11-07 17:04:23.912 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Получение всех пользователей
+2025-11-07 17:04:23.914 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Начало создания SessionFactory...
+2025-11-07 17:04:23.915 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Создание StandardServiceRegistry...
+2025-11-07 17:04:24.049 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Создание MetadataSources...
+2025-11-07 17:04:24.338 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Построение SessionFactory...
+2025-11-07 17:04:24.735 [main] INFO  com.userservice.infrastructure.config.HibernateConfig - Hibernate SessionFactory создана успешно
+2025-11-07 17:04:24.736 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory создана: org.hibernate.internal.SessionFactoryImpl@1ee5632d
+2025-11-07 17:04:24.748 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Статистика Hibernate: Statistics[start time=2025-11-07T14:04:24.738103174Z,sessions opened=0,sessions closed=0,transactions=0,successful transactions=0,optimistic lock failures=0,flushes=0,connections obtained=0,statements prepared=0,statements closed=0,second level cache puts=0,second level cache hits=0,second level cache misses=0,entities loaded=0,entities updated=0,entities inserted=0,entities deleted=0,entities fetched=0,collections loaded=0,collections updated=0,collections removed=0,collections recreated=0,collections fetched=0,naturalId queries executed to database=0,naturalId cache puts=0,naturalId cache hits=0,naturalId cache misses=0,naturalId max query time=0,queries executed to database=0,query cache puts=0,query cache hits=0,query cache misses=0,update timestamps cache puts=0,update timestamps cache hits=0,update timestamps cache misses=0,max query time=0,query plan cache hits=0,query plan cache misses=0]
+2025-11-07 17:04:24.896 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Найдено 2 пользователей
+2025-11-07 17:04:52.807 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Поиск пользователя по ID: 86
+2025-11-07 17:04:52.807 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-07 17:04:52.814 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Пользователь найден по ID 86: sdfs@sg.sgd
+2025-11-07 17:04:52.814 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Проверка существования пользователя с email: ded@ded.ru
+2025-11-07 17:04:52.814 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Поиск пользователя по email: ded@ded.ru
+2025-11-07 17:04:52.815 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-07 17:04:52.839 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Пользователь не найден по email: ded@ded.ru
+2025-11-07 17:04:52.839 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Пользователь с email ded@ded.ru не существует
+2025-11-07 17:04:52.839 [main] INFO  com.userservice.infrastructure.persistence.UserRepositoryImpl - Обновление пользователя: ded@ded.ru (ID: 86)
+2025-11-07 17:04:52.839 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-07 17:04:52.863 [main] INFO  com.userservice.infrastructure.persistence.UserRepositoryImpl - Пользователь успешно обновлен: ded@ded.ru (ID: 86)
+2025-11-07 17:05:18.325 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Поиск пользователя по email: ded@ded.ru
+2025-11-07 17:05:18.325 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-07 17:05:18.332 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Пользователь найден по email ded@ded.ru: ID 86
+2025-11-07 17:05:25.448 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Поиск пользователя по ID: 86
+2025-11-07 17:05:25.448 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-07 17:05:25.451 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Пользователь найден по ID 86: ded@ded.ru
+2025-11-07 17:05:25.451 [main] INFO  com.userservice.infrastructure.persistence.UserRepositoryImpl - Удаление пользователя с ID: 86
+2025-11-07 17:05:25.451 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-07 17:05:25.452 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Найден пользователь для удаления: ded@ded.ru (ID: 86)
+2025-11-07 17:05:25.459 [main] INFO  com.userservice.infrastructure.persistence.UserRepositoryImpl - Пользователь успешно удален: ded@ded.ru (ID: 86)
+2025-11-07 17:05:34.596 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Начало закрытия SessionFactory...
+2025-11-07 17:05:34.598 [main] INFO  com.userservice.infrastructure.config.HibernateConfig - Hibernate SessionFactory закрыта успешно
+2025-11-07 17:05:34.599 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory закрыта: true
+2025-11-12 17:51:19.365 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory не была создана, закрытие не требуется
+2025-11-12 20:10:08.751 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Начало создания SessionFactory...
+2025-11-12 20:10:08.753 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Создание StandardServiceRegistry...
+2025-11-12 20:10:08.938 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Создание MetadataSources...
+2025-11-12 20:10:09.293 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Построение SessionFactory...
+2025-11-12 20:10:09.757 [main] INFO  com.userservice.infrastructure.config.HibernateConfig - Hibernate SessionFactory создана успешно
+2025-11-12 20:10:09.757 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory создана: org.hibernate.internal.SessionFactoryImpl@25c6ab3f
+2025-11-12 20:10:09.770 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Статистика Hibernate: Statistics[start time=2025-11-12T17:10:09.759874416Z,sessions opened=0,sessions closed=0,transactions=0,successful transactions=0,optimistic lock failures=0,flushes=0,connections obtained=0,statements prepared=0,statements closed=0,second level cache puts=0,second level cache hits=0,second level cache misses=0,entities loaded=0,entities updated=0,entities inserted=0,entities deleted=0,entities fetched=0,collections loaded=0,collections updated=0,collections removed=0,collections recreated=0,collections fetched=0,naturalId queries executed to database=0,naturalId cache puts=0,naturalId cache hits=0,naturalId cache misses=0,naturalId max query time=0,queries executed to database=0,query cache puts=0,query cache hits=0,query cache misses=0,update timestamps cache puts=0,update timestamps cache hits=0,update timestamps cache misses=0,max query time=0,query plan cache hits=0,query plan cache misses=0]
+2025-11-12 20:10:09.932 [main] INFO  com.userservice.infrastructure.persistence.UserRepositoryImpl - Сохранение пользователя: one@example.com
+2025-11-12 20:10:09.932 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:10:09.954 [main] INFO  com.userservice.infrastructure.persistence.UserRepositoryImpl - Пользователь успешно сохранен: one@example.com (ID: 87)
+2025-11-12 20:10:09.955 [main] INFO  com.userservice.infrastructure.persistence.UserRepositoryImpl - Сохранение пользователя: two@example.com
+2025-11-12 20:10:09.955 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:10:09.958 [main] INFO  com.userservice.infrastructure.persistence.UserRepositoryImpl - Пользователь успешно сохранен: two@example.com (ID: 88)
+2025-11-12 20:10:09.959 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Получение всех пользователей
+2025-11-12 20:10:09.959 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:10:09.986 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Найдено 2 пользователей
+2025-11-12 20:10:10.017 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:10:10.021 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Начало закрытия SessionFactory...
+2025-11-12 20:10:10.023 [main] INFO  com.userservice.infrastructure.config.HibernateConfig - Hibernate SessionFactory закрыта успешно
+2025-11-12 20:10:10.023 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory закрыта: true
+2025-11-12 20:10:10.029 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:10:10.031 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:10:10.037 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:10:10.037 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:10:10.040 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:10:10.040 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:10:10.043 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:10:10.043 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:10:10.045 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:10:10.046 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:10:10.048 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:10:10.048 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:10:10.050 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:10:10.050 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:13:12.318 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Начало создания SessionFactory...
+2025-11-12 20:13:12.319 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Создание StandardServiceRegistry...
+2025-11-12 20:13:12.509 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Создание MetadataSources...
+2025-11-12 20:13:12.815 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Построение SessionFactory...
+2025-11-12 20:13:13.240 [main] INFO  com.userservice.infrastructure.config.HibernateConfig - Hibernate SessionFactory создана успешно
+2025-11-12 20:13:13.240 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory создана: org.hibernate.internal.SessionFactoryImpl@62a41279
+2025-11-12 20:13:13.253 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Статистика Hibernate: Statistics[start time=2025-11-12T17:13:13.242699530Z,sessions opened=0,sessions closed=0,transactions=0,successful transactions=0,optimistic lock failures=0,flushes=0,connections obtained=0,statements prepared=0,statements closed=0,second level cache puts=0,second level cache hits=0,second level cache misses=0,entities loaded=0,entities updated=0,entities inserted=0,entities deleted=0,entities fetched=0,collections loaded=0,collections updated=0,collections removed=0,collections recreated=0,collections fetched=0,naturalId queries executed to database=0,naturalId cache puts=0,naturalId cache hits=0,naturalId cache misses=0,naturalId max query time=0,queries executed to database=0,query cache puts=0,query cache hits=0,query cache misses=0,update timestamps cache puts=0,update timestamps cache hits=0,update timestamps cache misses=0,max query time=0,query plan cache hits=0,query plan cache misses=0]
+2025-11-12 20:13:13.399 [main] INFO  com.userservice.infrastructure.persistence.UserRepositoryImpl - Сохранение пользователя: one@example.com
+2025-11-12 20:13:13.399 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:13:13.423 [main] INFO  com.userservice.infrastructure.persistence.UserRepositoryImpl - Пользователь успешно сохранен: one@example.com (ID: 89)
+2025-11-12 20:13:13.423 [main] INFO  com.userservice.infrastructure.persistence.UserRepositoryImpl - Сохранение пользователя: two@example.com
+2025-11-12 20:13:13.423 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:13:13.427 [main] INFO  com.userservice.infrastructure.persistence.UserRepositoryImpl - Пользователь успешно сохранен: two@example.com (ID: 90)
+2025-11-12 20:13:13.427 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Получение всех пользователей
+2025-11-12 20:13:13.427 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:13:13.456 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Найдено 2 пользователей
+2025-11-12 20:13:13.493 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:13:13.497 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Начало закрытия SessionFactory...
+2025-11-12 20:13:13.499 [main] INFO  com.userservice.infrastructure.config.HibernateConfig - Hibernate SessionFactory закрыта успешно
+2025-11-12 20:13:13.499 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory закрыта: true
+2025-11-12 20:13:13.503 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:13:13.505 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:13:13.510 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:13:13.511 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:13:13.513 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:13:13.514 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:13:13.516 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:13:13.516 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:13:13.518 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:13:13.519 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:13:13.521 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:13:13.522 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:13:13.524 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:13:13.524 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:16:25.547 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Начало создания SessionFactory...
+2025-11-12 20:16:25.547 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Создание StandardServiceRegistry...
+2025-11-12 20:16:25.707 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Создание MetadataSources...
+2025-11-12 20:16:26.001 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Построение SessionFactory...
+2025-11-12 20:16:26.429 [main] INFO  com.userservice.infrastructure.config.HibernateConfig - Hibernate SessionFactory создана успешно
+2025-11-12 20:16:26.429 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory создана: org.hibernate.internal.SessionFactoryImpl@25110bb9
+2025-11-12 20:16:26.442 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Статистика Hibernate: Statistics[start time=2025-11-12T17:16:26.431394126Z,sessions opened=0,sessions closed=0,transactions=0,successful transactions=0,optimistic lock failures=0,flushes=0,connections obtained=0,statements prepared=0,statements closed=0,second level cache puts=0,second level cache hits=0,second level cache misses=0,entities loaded=0,entities updated=0,entities inserted=0,entities deleted=0,entities fetched=0,collections loaded=0,collections updated=0,collections removed=0,collections recreated=0,collections fetched=0,naturalId queries executed to database=0,naturalId cache puts=0,naturalId cache hits=0,naturalId cache misses=0,naturalId max query time=0,queries executed to database=0,query cache puts=0,query cache hits=0,query cache misses=0,update timestamps cache puts=0,update timestamps cache hits=0,update timestamps cache misses=0,max query time=0,query plan cache hits=0,query plan cache misses=0]
+2025-11-12 20:16:26.580 [main] INFO  com.userservice.infrastructure.persistence.UserRepositoryImpl - Сохранение пользователя: one@example.com
+2025-11-12 20:16:26.580 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:16:26.602 [main] INFO  com.userservice.infrastructure.persistence.UserRepositoryImpl - Пользователь успешно сохранен: one@example.com (ID: 91)
+2025-11-12 20:16:26.603 [main] INFO  com.userservice.infrastructure.persistence.UserRepositoryImpl - Сохранение пользователя: two@example.com
+2025-11-12 20:16:26.603 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:16:26.607 [main] INFO  com.userservice.infrastructure.persistence.UserRepositoryImpl - Пользователь успешно сохранен: two@example.com (ID: 92)
+2025-11-12 20:16:26.608 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Получение всех пользователей
+2025-11-12 20:16:26.608 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:16:26.635 [main] DEBUG com.userservice.infrastructure.persistence.UserRepositoryImpl - Найдено 2 пользователей
+2025-11-12 20:16:26.662 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:16:26.666 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - Начало закрытия SessionFactory...
+2025-11-12 20:16:26.667 [main] INFO  com.userservice.infrastructure.config.HibernateConfig - Hibernate SessionFactory закрыта успешно
+2025-11-12 20:16:26.667 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory закрыта: true
+2025-11-12 20:16:26.671 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:16:26.673 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:16:26.679 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:16:26.679 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:16:26.682 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:16:26.682 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:16:26.685 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:16:26.686 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:16:26.688 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:16:26.688 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:16:26.690 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:16:26.691 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:16:26.693 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
+2025-11-12 20:16:26.693 [main] DEBUG com.userservice.infrastructure.config.HibernateConfig - SessionFactory уже создана, возвращается существующий экземпляр
